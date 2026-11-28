@@ -26,13 +26,10 @@ function validate(schema) {
   };
 }
 
-const objectId = Joi.string()
-  .hex()
-  .length(24)
-  .messages({
-    'string.hex': '{{#label}} must be a valid id',
-    'string.length': '{{#label}} must be a valid id',
-  });
+const objectId = Joi.string().hex().length(24).messages({
+  'string.hex': '{{#label}} must be a valid id',
+  'string.length': '{{#label}} must be a valid id',
+});
 
 const paginationQuery = {
   page: Joi.number().integer().min(1).default(1),
