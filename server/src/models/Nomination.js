@@ -1,9 +1,11 @@
 const mongoose = require('mongoose');
 
-const NOMINATION_STATUSES = ['Pending', 'Accepted', 'Rejected'];
-const AGE_GROUPS = ['8-17', '18-25', '26-40', '41+'];
-const NOMINATE_FOR_OPTIONS = ['self', 'someone'];
-const MINOR_AGE_GROUP = '8-17';
+const {
+  NOMINATION_STATUSES,
+  AGE_GROUPS,
+  MINOR_AGE_GROUP,
+  NOMINATE_FOR_OPTIONS,
+} = require('./constants');
 
 function guardianRequired() {
   return this.ageGroup === MINOR_AGE_GROUP;
@@ -42,10 +44,4 @@ nominationSchema.set('toJSON', {
   },
 });
 
-const Nomination = mongoose.model('Nomination', nominationSchema);
-
-module.exports = Nomination;
-module.exports.NOMINATION_STATUSES = NOMINATION_STATUSES;
-module.exports.AGE_GROUPS = AGE_GROUPS;
-module.exports.NOMINATE_FOR_OPTIONS = NOMINATE_FOR_OPTIONS;
-module.exports.MINOR_AGE_GROUP = MINOR_AGE_GROUP;
+module.exports = mongoose.model('Nomination', nominationSchema);
