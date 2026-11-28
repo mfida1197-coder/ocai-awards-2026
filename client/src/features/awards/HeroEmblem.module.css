@@ -1,0 +1,33 @@
+.emblem {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.35));
+  animation: float 9s ease-in-out infinite;
+}
+
+.year {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  fill: #f5ecd2;
+  letter-spacing: 2px;
+}
+
+.caption {
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 600;
+  fill: #e7cf86;
+  letter-spacing: 3px;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}

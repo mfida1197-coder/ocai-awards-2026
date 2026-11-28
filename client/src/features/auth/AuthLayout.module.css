@@ -1,0 +1,154 @@
+.layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: calc(100vh - var(--navbar-height));
+}
+
+.brandPanel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16);
+  background: var(--maroon-depth);
+  color: var(--gold-100);
+}
+
+.watermark {
+  position: absolute;
+  right: -60px;
+  bottom: -200px;
+  font-family: var(--font-display);
+  font-size: 640px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(245, 236, 210, 0.04);
+  pointer-events: none;
+  user-select: none;
+}
+
+.brandContent {
+  position: relative;
+  max-width: 440px;
+}
+
+.rule {
+  margin: var(--space-8) 0;
+}
+
+.quote {
+  margin-bottom: var(--space-8);
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: var(--leading-snug);
+  color: #fff;
+}
+
+.quote em {
+  color: var(--gold-300);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+  color: rgba(245, 236, 210, 0.82);
+}
+
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.facts li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--gold-gradient);
+  flex-shrink: 0;
+}
+
+.formPanel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16) var(--space-8);
+}
+
+.formInner {
+  width: 100%;
+  max-width: 420px;
+  animation: settle var(--duration-slow) var(--ease-out);
+}
+
+.title {
+  margin-bottom: var(--space-2);
+}
+
+.subtitle {
+  margin-bottom: var(--space-8);
+  color: var(--muted);
+}
+
+.footer {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+  font-size: var(--text-small);
+  text-align: center;
+  color: var(--muted);
+}
+
+.footer a {
+  font-weight: 600;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .brandPanel {
+    padding: var(--space-10) var(--gutter);
+  }
+
+  .watermark {
+    font-size: 380px;
+    bottom: -140px;
+  }
+
+  .quote {
+    font-size: 22px;
+    margin-bottom: 0;
+  }
+
+  .rule {
+    margin: var(--space-6) 0;
+  }
+
+  .facts {
+    display: none;
+  }
+
+  .formPanel {
+    padding: var(--space-10) var(--gutter) var(--space-16);
+  }
+}

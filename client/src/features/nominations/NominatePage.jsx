@@ -8,8 +8,11 @@ import { useNominatedAwardIds } from '../../hooks/useNominatedAwardIds';
 import { usePageTitle } from '../../hooks/usePageTitle';
 import AsyncContent from '../../components/AsyncContent';
 import EmptyState from '../../components/EmptyState';
+import Spinner from '../../components/Spinner';
 import NominationForm from './NominationForm';
+import NominationGuide from './NominationGuide';
 import NominationSuccess from './NominationSuccess';
+import styles from './NominatePage.module.css';
 
 const MAX_PAGE_SIZE = 100;
 
@@ -42,16 +45,17 @@ export default function NominatePage() {
 
   if (createdNomination) {
     return (
-      <div className="container">
+      <div className="container page-body">
         <NominationSuccess nomination={createdNomination} />
       </div>
     );
   }
 
   return (
-    <div className="container">
+    <div className="container page-body">
       <div className="page-header">
         <div>
+          <span className="eyebrow">Nomination form</span>
           <h1>Submit a nomination</h1>
           <p>
             {selectedAward
@@ -63,31 +67,42 @@ export default function NominatePage() {
 
       <AsyncContent
         isLoading={isLoading}
+        hasData={Boolean(data)}
+        skeleton={
+          <div className="card">
+            <Spinner label="Loading the nomination form" />
+          </div>
+        }
         error={error}
         onRetry={reload}
         isEmpty={!selectedAward}
         empty={
-          <EmptyState
-            title="This category isn't open for nominations"
-            message="It may have been closed by the awards team. Choose another category to continue."
-            action={
-              <Link to="/" className="button button-primary">
-                Browse categories
-              </Link>
-            }
-          />
+          <div className="card">
+            <EmptyState
+              title="This category isn't open for nominations"
+              message="It may have been closed by the awards team. Choose another category to continue."
+              action={
+                <Link to="/" className="button button-primary">
+                  Browse categories
+                </Link>
+              }
+            />
+          </div>
         }
       >
-        <div className="card">
-          <NominationForm
-            awards={data?.items ?? []}
-            initialAwardId={awardId}
-            currentUser={user}
-            nominatedAwardIds={nominatedAwardIds}
-            serverError={serverError}
-            isSubmitting={isSubmitting}
-            onSubmit={handleSubmit}
-          />
+        <div className={styles.layout}>
+          <div className="card">
+            <NominationForm
+              awards={data?.items ?? []}
+              initialAwardId={awardId}
+              currentUser={user}
+              nominatedAwardIds={nominatedAwardIds}
+              serverError={serverError}
+              isSubmitting={isSubmitting}
+              onSubmit={handleSubmit}
+            />
+          </div>
+          <NominationGuide />
         </div>
       </AsyncContent>
     </div>

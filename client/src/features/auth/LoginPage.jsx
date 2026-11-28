@@ -4,7 +4,7 @@ import { useAuth } from '../../context/useAuth';
 import { usePageTitle } from '../../hooks/usePageTitle';
 import Alert from '../../components/Alert';
 import FormField from '../../components/FormField';
-import AuthCard from './AuthCard';
+import AuthLayout from './AuthLayout';
 import DemoCredentials from './DemoCredentials';
 import { useFormFields } from '../../hooks/useFormFields';
 import { validateLoginForm } from './validateAuthForm';
@@ -21,10 +21,16 @@ export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const { values, handleChange } = useFormFields({ email: '', password: '' });
+  const { values, setValues, handleChange } = useFormFields({ email: '', password: '' });
   const [fieldErrors, setFieldErrors] = useState({});
   const [formError, setFormError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  function fillDemoAccount(account) {
+    setValues({ email: account.email, password: account.password });
+    setFieldErrors({});
+    setFormError('');
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -46,7 +52,8 @@ export default function LoginPage() {
   }
 
   return (
-    <AuthCard
+    <AuthLayout
+      eyebrow="Members & awards team"
       title="Welcome back"
       subtitle="Log in to submit and track your nominations."
       footer={
@@ -91,7 +98,7 @@ export default function LoginPage() {
           {isSubmitting ? 'Logging in…' : 'Log in'}
         </button>
       </form>
-      <DemoCredentials />
-    </AuthCard>
+      <DemoCredentials onSelect={fillDemoAccount} />
+    </AuthLayout>
   );
 }

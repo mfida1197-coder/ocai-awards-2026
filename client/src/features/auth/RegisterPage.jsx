@@ -4,7 +4,7 @@ import { useAuth } from '../../context/useAuth';
 import { usePageTitle } from '../../hooks/usePageTitle';
 import Alert from '../../components/Alert';
 import FormField from '../../components/FormField';
-import AuthCard from './AuthCard';
+import AuthLayout from './AuthLayout';
 import { useFormFields } from '../../hooks/useFormFields';
 import { validateRegisterForm } from './validateAuthForm';
 
@@ -37,7 +37,8 @@ export default function RegisterPage() {
   }
 
   return (
-    <AuthCard
+    <AuthLayout
+      eyebrow="Join the 2026 awards"
       title="Create your account"
       subtitle="Register to nominate someone — or yourself — for OCAI Awards 2026."
       footer={
@@ -100,6 +101,6 @@ export default function RegisterPage() {
           {isSubmitting ? 'Creating account…' : 'Create account'}
         </button>
       </form>
-    </AuthCard>
+    </AuthLayout>
   );
 }

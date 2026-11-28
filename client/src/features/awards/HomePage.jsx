@@ -11,6 +11,7 @@ import AwardCard from '../../components/AwardCard';
 import EmptyState from '../../components/EmptyState';
 import Pagination from '../../components/Pagination';
 import SearchInput from '../../components/SearchInput';
+import AwardGridSkeleton from './AwardGridSkeleton';
 import Hero from './Hero';
 import styles from './HomePage.module.css';
 
@@ -47,61 +48,70 @@ export default function HomePage() {
 
   return (
     <>
-      <Hero />
-      <div className="container">
-        <div className={styles.listHeader}>
-          <div>
-            <h2>Award categories</h2>
-            <p className="muted">
-              You can nominate in up to two categories. Each card lists who is eligible.
-            </p>
-          </div>
-          <div className={styles.search}>
-            <SearchInput
-              id="award-search"
-              label="Search award categories"
-              placeholder="Search categories…"
-              value={search}
-              onChange={handleSearchChange}
-            />
-          </div>
-        </div>
-
-        <AsyncContent
-          isLoading={isLoading}
-          error={error}
-          onRetry={reload}
-          isEmpty={data?.items.length === 0}
-          empty={
-            <EmptyState
-              title={debouncedSearch ? 'No categories match your search' : 'No categories yet'}
-              message={
-                debouncedSearch
-                  ? `Nothing matched “${debouncedSearch}”. Try a different word.`
-                  : 'Award categories will appear here once the awards team opens them.'
-              }
-            />
-          }
-        >
-          <div className={styles.grid}>
-            {data?.items.map((award) => (
-              <AwardCard
-                key={award._id}
-                award={award}
-                {...describeAvailability(award._id, nominatedAwardIds)}
+      <Hero categoryCount={data?.pagination.total} />
+      <section id="categories" className={styles.section}>
+        <div className="container">
+          <div className={styles.listHeader}>
+            <div>
+              <span className="eyebrow">The categories</span>
+              <h2>Award categories</h2>
+              <p className="muted">
+                You can nominate in up to two categories. Each card lists who is eligible.
+              </p>
+            </div>
+            <div className={styles.search}>
+              <SearchInput
+                id="award-search"
+                label="Search award categories"
+                placeholder="Search categories…"
+                value={search}
+                onChange={handleSearchChange}
               />
-            ))}
+            </div>
           </div>
-          {data && (
-            <Pagination
-              page={data.pagination.page}
-              totalPages={data.pagination.totalPages}
-              total={data.pagination.total}
-              onPageChange={setPage}
-            />
-          )}
-        </AsyncContent>
-      </div>
+
+          <AsyncContent
+            isLoading={isLoading}
+            hasData={Boolean(data)}
+            skeleton={<AwardGridSkeleton />}
+            error={error}
+            onRetry={reload}
+            isEmpty={data?.items.length === 0}
+            empty={
+              <div className={styles.emptyPanel}>
+                <EmptyState
+                  icon="search"
+                  title={debouncedSearch ? 'No categories match your search' : 'No categories yet'}
+                  message={
+                    debouncedSearch
+                      ? `Nothing matched “${debouncedSearch}”. Try a different word.`
+                      : 'Award categories will appear here once the awards team opens them.'
+                  }
+                />
+              </div>
+            }
+          >
+            <div className={styles.grid}>
+              {data?.items.map((award) => (
+                <AwardCard
+                  key={award._id}
+                  award={award}
+                  {...describeAvailability(award._id, nominatedAwardIds)}
+                />
+              ))}
+            </div>
+            {data && (
+              <Pagination
+                page={data.pagination.page}
+                totalPages={data.pagination.totalPages}
+                total={data.pagination.total}
+                limit={data.pagination.limit}
+                onPageChange={setPage}
+              />
+            )}
+          </AsyncContent>
+        </div>
+      </section>
     </>
   );
 }

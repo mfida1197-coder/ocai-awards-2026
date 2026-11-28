@@ -1,10 +1,14 @@
 import FormField from '../../components/FormField';
+import Icon from '../../components/Icon';
 import styles from './NominationForm.module.css';
 
 export default function GuardianFields({ values, errors, onChange }) {
   return (
     <fieldset className={styles.guardian}>
-      <legend className={styles.guardianTitle}>Parent or legal guardian</legend>
+      <legend className={styles.guardianTitle}>
+        <Icon name="shield" size={16} />
+        Parent or legal guardian
+      </legend>
       <p className="field-hint">
         Nominees aged 8–17 need a parent or legal guardian&apos;s details.
       </p>

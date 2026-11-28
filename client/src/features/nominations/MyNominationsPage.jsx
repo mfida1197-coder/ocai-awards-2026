@@ -9,6 +9,7 @@ import AsyncContent from '../../components/AsyncContent';
 import DataTable from '../../components/DataTable';
 import EmptyState from '../../components/EmptyState';
 import SearchInput from '../../components/SearchInput';
+import TableSkeleton from '../../components/TableSkeleton';
 import StatusBadge from '../../components/StatusBadge';
 import styles from './MyNominationsPage.module.css';
 
@@ -26,15 +27,15 @@ const columns = [
     header: 'Nominee',
     render: (nomination) => (
       <>
-        <div>{nomination.nomineeName}</div>
-        <div className="muted">{nomination.nomineeEmail}</div>
+        <span className="cell-primary">{nomination.nomineeName}</span>
+        <span className="cell-secondary">{nomination.nomineeEmail}</span>
       </>
     ),
   },
   {
     key: 'submitted',
     header: 'Submitted',
-    render: (nomination) => formatDate(nomination.createdAt),
+    render: (nomination) => <span className="cell-nowrap">{formatDate(nomination.createdAt)}</span>,
   },
   {
     key: 'status',
@@ -68,9 +69,10 @@ export default function MyNominationsPage() {
   const hasNoNominationsAtAll = data?.pagination.total === 0 && !debouncedSearch;
 
   return (
-    <div className="container">
+    <div className="container page-body">
       <div className="page-header">
         <div>
+          <span className="eyebrow">Your dashboard</span>
           <h1>My nominations</h1>
           <p>Where each of your nominations stands, and any notes from the awards team.</p>
         </div>
@@ -94,6 +96,8 @@ export default function MyNominationsPage() {
 
         <AsyncContent
           isLoading={isLoading}
+          hasData={Boolean(data)}
+          skeleton={<TableSkeleton columns={5} />}
           error={error}
           onRetry={reload}
           isEmpty={data?.items.length === 0}
@@ -110,6 +114,7 @@ export default function MyNominationsPage() {
               />
             ) : (
               <EmptyState
+                icon="search"
                 title="No nominations match your search"
                 message="Try a nominee name or a nomination ID."
               />

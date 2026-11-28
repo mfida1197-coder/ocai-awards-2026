@@ -74,6 +74,7 @@ export default function NominationForm({
       {serverError && <Alert>{serverError}</Alert>}
 
       <h2 className={styles.sectionTitle}>
+        <span className={styles.step}>1</span>
         <span>Who are you nominating?</span>
       </h2>
       <NomineeTypeToggle value={values.nominateFor} onChange={handleNomineeTypeChange} />
@@ -136,6 +137,7 @@ export default function NominationForm({
       </div>
 
       <h2 className={styles.sectionTitle}>
+        <span className={styles.step}>2</span>
         <span>About the nominee</span>
       </h2>
       <div className={styles.twoColumns}>
