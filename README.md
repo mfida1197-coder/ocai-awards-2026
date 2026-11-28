@@ -7,6 +7,9 @@ accept or reject it with remarks, and see the numbers at a glance. Built as a fu
 assessment project (IdiaOne Round 02, MERN stack). Every name, email and nomination in the seed
 data is made up.
 
+**Live demo:** https://ocai-awards-2026.vercel.app (API: https://ocai-awards-server.vercel.app/api).
+The demo accounts below work there too.
+
 ## Features
 
 **Public portal**
@@ -235,4 +238,23 @@ and pick that file. It has 23 requests covering all 11 endpoints, including the 
 (duplicate, third category, missing guardian, member hitting an admin route). The scripts save
 tokens and IDs into collection variables, so you can run it top to bottom with the Collection
 Runner. Seed the database first so the admin login works. `baseUrl` defaults to
-`http://localhost:5000/api`.
+`http://localhost:5000/api`; set it to `https://ocai-awards-server.vercel.app/api` to run the
+collection against the live API.
+
+## Deployment (Vercel)
+
+Both apps are deployed as two Vercel projects from this repository:
+
+| Project              | Root directory | Preset | Environment variables                                            |
+| -------------------- | -------------- | ------ | ---------------------------------------------------------------- |
+| `ocai-awards-server` | `server`       | Other  | `MONGODB_URI`, `JWT_SECRET`, `NODE_ENV=production`, `CLIENT_URL` |
+| `ocai-awards-2026`   | `client`       | Vite   | `VITE_API_URL`                                                   |
+
+- `server/api/index.js` is the serverless entry point. It reuses the cached MongoDB connection
+  from `config/db.js` and hands the request to the Express app. `server/vercel.json` sends
+  every path to it.
+- `client/vercel.json` rewrites every path to `index.html`, so links like `/admin` load the app.
+- `CLIENT_URL` must be the exact frontend URL with no trailing slash, or CORS blocks the browser.
+- Vite bakes `VITE_API_URL` in at build time, so changing it means redeploying the frontend.
+- Atlas must allow Vercel's addresses (Network Access → `0.0.0.0/0`), because Vercel functions
+  don't have fixed IPs.
