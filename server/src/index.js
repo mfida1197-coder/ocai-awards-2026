@@ -4,7 +4,7 @@ const { connectDatabase } = require('./config/db');
 const logger = require('./utils/logger');
 
 async function startServer() {
-  await connectDatabase(config.mongodbUri);
+  await connectDatabase();
   logger.info('Connected to MongoDB');
 
   app.listen(config.port, () => {

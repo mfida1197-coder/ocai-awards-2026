@@ -41,7 +41,7 @@ async function seed() {
     throw new Error('Refusing to seed: NODE_ENV is production and seeding wipes every collection');
   }
 
-  await connectDatabase(config.mongodbUri);
+  await connectDatabase();
   await clearCollections();
 
   const userIdsByEmail = await createUsers();
