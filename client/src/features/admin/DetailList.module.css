@@ -1,0 +1,22 @@
+.list {
+  margin: 0 0 var(--space-5);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.row dt {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.row dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

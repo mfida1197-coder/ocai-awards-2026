@@ -1,0 +1,15 @@
+.review {
+  padding: var(--space-5);
+  background: var(--maroon-50);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.actions > * {
+  flex: 1;
+}
