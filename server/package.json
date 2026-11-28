@@ -9,7 +9,7 @@
     "dev": "node --watch src/index.js",
     "seed": "node seed/seed.js",
     "test": "jest --runInBand",
-    "lint": "eslint src seed tests",
+    "lint": "eslint src seed tests api",
     "format": "prettier --write src seed tests"
   },
   "jest": {
@@ -44,7 +44,8 @@
   },
   "config": {
     "mongodbMemoryServer": {
-      "version": "9.0.8"
+      "version": "9.0.8",
+      "disablePostinstall": "1"
     }
   }
 }

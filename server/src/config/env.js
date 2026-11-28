@@ -10,7 +10,7 @@ const envSchema = Joi.object({
   MONGODB_URI: Joi.string().required(),
   JWT_SECRET: Joi.string().min(16).required(),
   JWT_EXPIRES_IN: Joi.string().default('7d'),
-  CLIENT_ORIGIN: Joi.string().uri().default('http://localhost:5173'),
+  CLIENT_URL: Joi.string().uri().default('http://localhost:5173'),
 }).unknown();
 
 const { value: envVars, error } = envSchema.validate(process.env);
@@ -26,5 +26,5 @@ module.exports = {
   mongodbUri: envVars.MONGODB_URI,
   jwtSecret: envVars.JWT_SECRET,
   jwtExpiresIn: envVars.JWT_EXPIRES_IN,
-  clientOrigin: envVars.CLIENT_ORIGIN,
+  clientUrl: envVars.CLIENT_URL,
 };

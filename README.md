@@ -92,7 +92,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`. The server only accepts requests from the origin in `CLIENT_ORIGIN`
+Open `http://localhost:5173`. The server only accepts requests from the origin in `CLIENT_URL`
 (default `http://localhost:5173`). If Vite picks another port, update that value and restart the
 server.
 
@@ -207,7 +207,7 @@ feature folder holds its own pages and components, features never import from ea
 anything shared goes in `components/`, `hooks/` or `api/`. Every HTTP call goes through
 `api/client.js`, which attaches the JWT and unwraps the `{ success, data }` envelope.
 
-Security: helmet headers, CORS limited to `CLIENT_ORIGIN`, 100 requests per 15 minutes per IP on
+Security: helmet headers, CORS limited to `CLIENT_URL`, 100 requests per 15 minutes per IP on
 `/api/auth/*`, Joi validation (with unknown fields stripped) before every controller, and no
 stack traces in responses outside development mode.
 
