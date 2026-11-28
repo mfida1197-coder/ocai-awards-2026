@@ -1,0 +1,42 @@
+.listHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: var(--space-10) 0 var(--space-6);
+}
+
+.listHeader p {
+  margin: 0;
+}
+
+.search {
+  flex: 0 1 320px;
+}
+
+.search :global(.field) {
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search {
+    flex-basis: 100%;
+  }
+}

@@ -1,0 +1,43 @@
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(201, 162, 39, 0.18), transparent 45%), var(--maroon-900);
+  color: var(--gold-100);
+  padding: var(--space-16) 0 var(--space-12);
+  margin-top: calc(var(--space-10) * -1);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-500);
+  margin-bottom: var(--space-2);
+}
+
+.title {
+  color: #fff;
+  font-size: clamp(36px, 6vw, 60px);
+  margin-bottom: var(--space-4);
+}
+
+.rule {
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: var(--gold-500);
+  margin-bottom: var(--space-5);
+}
+
+.intro {
+  max-width: 640px;
+  font-size: 17px;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    margin-top: calc(var(--space-6) * -1);
+    padding: var(--space-10) 0 var(--space-8);
+  }
+}
