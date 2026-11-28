@@ -1,0 +1,12 @@
+.status {
+  min-width: 180px;
+}
+
+.remarks {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--gold-500);
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+}

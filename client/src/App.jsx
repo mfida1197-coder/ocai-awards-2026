@@ -5,6 +5,7 @@ import HomePage from './features/awards/HomePage';
 import LoginPage from './features/auth/LoginPage';
 import RegisterPage from './features/auth/RegisterPage';
 import NominatePage from './features/nominations/NominatePage';
+import MyNominationsPage from './features/nominations/MyNominationsPage';
 import NotFoundPage from './components/NotFoundPage';
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
 
         <Route element={<ProtectedRoute />}>
           <Route path="/nominate/:awardId" element={<NominatePage />} />
+          <Route path="/my-nominations" element={<MyNominationsPage />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
