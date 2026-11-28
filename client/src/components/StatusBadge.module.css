@@ -1,0 +1,23 @@
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pending {
+  background: var(--gold-100);
+  color: var(--pending);
+}
+
+.accepted {
+  background: var(--success-100);
+  color: var(--success);
+}
+
+.rejected {
+  background: var(--danger-100);
+  color: var(--danger);
+}

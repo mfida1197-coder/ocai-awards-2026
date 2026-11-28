@@ -1,0 +1,20 @@
+.footer {
+  background: var(--maroon-900);
+  color: var(--gold-100);
+  border-top: 3px solid var(--gold-500);
+  padding: var(--space-6) 0;
+  font-size: 14px;
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #fff;
+}

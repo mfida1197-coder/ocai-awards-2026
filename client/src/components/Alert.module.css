@@ -1,0 +1,25 @@
+.alert {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-button);
+  border: 1px solid;
+  margin-bottom: var(--space-4);
+  font-size: 14px;
+}
+
+.error {
+  background: var(--danger-100);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.success {
+  background: var(--success-100);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.info {
+  background: var(--gold-100);
+  border-color: var(--gold-500);
+  color: var(--maroon-900);
+}

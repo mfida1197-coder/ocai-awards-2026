@@ -1,0 +1,355 @@
+/* Brand tokens — DESIGN.md §2 */
+:root {
+  --maroon-900: #4a0e18;
+  --maroon-700: #6e1423;
+  --maroon-50: #fbf3f4;
+  --gold-500: #c9a227;
+  --gold-100: #f5ecd2;
+  --paper: #fdfbf7;
+  --ink: #221c15;
+  --muted: #6f6a61;
+  --success: #1e7b45;
+  --danger: #b3261e;
+  --pending: #9a6b0f;
+
+  --border: #e6e0d6;
+  --surface: #ffffff;
+  --success-100: #e3f2e9;
+  --danger-100: #fbe7e5;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* 4px spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-card: 12px;
+  --radius-button: 8px;
+  --shadow-floating: 0 12px 32px rgba(34, 28, 21, 0.18);
+  --container-width: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  color: var(--maroon-900);
+  line-height: 1.25;
+  margin: 0 0 var(--space-3);
+}
+
+h1 {
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+h2 {
+  font-size: 24px;
+}
+
+h3 {
+  font-size: 19px;
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+a {
+  color: var(--maroon-700);
+}
+
+/* Gold focus ring — visible on both maroon and paper (DESIGN.md §8) */
+:focus-visible {
+  outline: 3px solid var(--gold-500);
+  outline-offset: 2px;
+}
+
+/* Layout */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+
+.page {
+  flex: 1;
+  padding: var(--space-10) 0 var(--space-16);
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.page-header p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.toolbar > * {
+  flex: 1 1 200px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 10px 18px;
+  border-radius: var(--radius-button);
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.button-primary {
+  background: var(--maroon-700);
+  color: #fff;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--maroon-900);
+}
+
+.button-gold {
+  background: var(--gold-500);
+  color: var(--maroon-900);
+}
+
+.button-gold:hover:not(:disabled) {
+  background: #b8921d;
+}
+
+.button-secondary {
+  background: var(--surface);
+  color: var(--maroon-700);
+  border-color: var(--border);
+}
+
+.button-secondary:hover:not(:disabled) {
+  border-color: var(--maroon-700);
+}
+
+.button-success {
+  background: var(--success);
+  color: #fff;
+}
+
+.button-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.button-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--maroon-700);
+  font-weight: 600;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+}
+
+.button-block {
+  width: 100%;
+}
+
+/* Forms */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.field label,
+.field-label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.required-mark {
+  color: var(--danger);
+  margin-left: 2px;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--gold-500);
+}
+
+.input[aria-invalid='true'],
+.select[aria-invalid='true'],
+.textarea[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.input:read-only {
+  background: var(--maroon-50);
+}
+
+.textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.field-hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Tables */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th {
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-row-clickable {
+  cursor: pointer;
+}
+
+.table-row-clickable:hover,
+.table-row-clickable:focus-visible {
+  background: var(--maroon-50);
+}
+
+.nomination-id {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-weight: 600;
+  color: var(--pending);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: var(--space-6) 0 var(--space-12);
+  }
+
+  .card {
+    padding: var(--space-4);
+  }
+}
+
+.field-error {
+  font-size: 13px;
+  color: var(--danger);
+}

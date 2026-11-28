@@ -1,0 +1,77 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  transition: border-color 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--gold-500);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--space-4);
+  border-radius: 50%;
+  background: var(--gold-100);
+  color: var(--gold-500);
+  font-size: 20px;
+}
+
+.title {
+  margin-bottom: var(--space-2);
+}
+
+.description {
+  color: var(--ink);
+}
+
+.eligibility {
+  margin-top: auto;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--gold-500);
+  background: var(--maroon-50);
+  border-radius: 0 var(--radius-button) var(--radius-button) 0;
+  font-size: 14px;
+}
+
+.eligibility p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.eligibilityLabel {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--maroon-700);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.note {
+  font-size: 13px;
+  color: var(--pending);
+  font-weight: 500;
+}
+
+.footer > :last-child {
+  margin-left: auto;
+}
