@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
+import Wordmark from './Wordmark';
 import styles from './Navbar.module.css';
 
 function navLinkClass({ isActive }) {
@@ -25,11 +26,13 @@ export default function Navbar() {
   return (
     <header className={styles.navbar}>
       <div className={`container ${styles.inner}`}>
-        <Link to="/" className={styles.brand} onClick={closeMenu}>
-          <span className={styles.star} aria-hidden="true">
-            ★
-          </span>
-          OCAI Awards 2026
+        <Link
+          to="/"
+          className={styles.brand}
+          onClick={closeMenu}
+          aria-label="OCAI Awards 2026 home"
+        >
+          <Wordmark />
         </Link>
 
         <button
@@ -62,8 +65,17 @@ export default function Navbar() {
           )}
           {user ? (
             <div className={styles.account}>
-              <span className={styles.userName}>{user.name}</span>
-              <button type="button" className="button button-secondary" onClick={handleLogout}>
+              <span className={styles.userName}>
+                <span className={styles.avatar} aria-hidden="true">
+                  {user.name.charAt(0)}
+                </span>
+                {user.name}
+              </span>
+              <button
+                type="button"
+                className="button button-ghost-light button-small"
+                onClick={handleLogout}
+              >
                 Log out
               </button>
             </div>
@@ -72,7 +84,7 @@ export default function Navbar() {
               <NavLink to="/login" className={navLinkClass} onClick={closeMenu}>
                 Log in
               </NavLink>
-              <Link to="/register" className="button button-gold" onClick={closeMenu}>
+              <Link to="/register" className="button button-gold button-small" onClick={closeMenu}>
                 Register
               </Link>
             </div>

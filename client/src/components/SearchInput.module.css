@@ -1,0 +1,16 @@
+.search {
+  position: relative;
+}
+
+.icon {
+  position: absolute;
+  left: var(--space-4);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold-600);
+  pointer-events: none;
+}
+
+.search .input {
+  padding-left: 44px;
+}

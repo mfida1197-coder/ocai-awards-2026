@@ -1,17 +1,36 @@
 .emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  padding: var(--space-12) var(--space-4);
+  padding: var(--space-16) var(--space-4);
 }
 
 .icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: var(--space-3);
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--space-6);
   border-radius: 50%;
-  background: var(--gold-100);
-  color: var(--gold-500);
-  font-size: 22px;
+  color: var(--gold-600);
+  background: radial-gradient(circle at 30% 30%, var(--gold-50), var(--gold-100));
+  box-shadow:
+    0 0 0 1px var(--gold-200),
+    0 0 0 8px rgba(245, 236, 210, 0.45);
+}
+
+.title {
+  margin-bottom: var(--space-2);
+}
+
+.message {
+  max-width: 44ch;
+  color: var(--muted);
+  margin: 0;
+}
+
+.action {
+  margin-top: var(--space-6);
 }

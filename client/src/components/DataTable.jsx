@@ -55,6 +55,7 @@ export default function DataTable({
           page={pagination.page}
           totalPages={pagination.totalPages}
           total={pagination.total}
+          limit={pagination.limit}
           onPageChange={onPageChange}
         />
       )}

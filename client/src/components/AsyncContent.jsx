@@ -1,16 +1,28 @@
-import Spinner from './Spinner';
 import ErrorState from './ErrorState';
+import Spinner from './Spinner';
+import styles from './AsyncContent.module.css';
 
-// Gives every data screen the same loading → error → empty → content sequence.
-export default function AsyncContent({ isLoading, error, onRetry, isEmpty, empty, children }) {
-  if (isLoading) {
-    return <Spinner />;
-  }
+// First load shows a skeleton; later reloads keep the current content on screen and only dim it.
+export default function AsyncContent({
+  isLoading,
+  hasData,
+  error,
+  onRetry,
+  isEmpty,
+  empty,
+  skeleton,
+  children,
+}) {
   if (error) {
     return <ErrorState message={error.message} onRetry={onRetry} />;
   }
-  if (isEmpty) {
-    return empty;
+  if (isLoading && !hasData) {
+    return skeleton ?? <Spinner />;
   }
-  return children;
+
+  return (
+    <div className={isLoading ? styles.refreshing : styles.ready} aria-busy={isLoading}>
+      {isEmpty ? empty : children}
+    </div>
+  );
 }

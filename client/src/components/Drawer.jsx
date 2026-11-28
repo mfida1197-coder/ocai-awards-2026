@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useEscapeKey } from '../hooks/useEscapeKey';
+import Icon from './Icon';
 import styles from './Drawer.module.css';
 
 export default function Drawer({ isOpen, title, onClose, children }) {
@@ -30,7 +31,7 @@ export default function Drawer({ isOpen, title, onClose, children }) {
         <header className={styles.header}>
           <h2 id="drawer-title">{title}</h2>
           <button type="button" className={styles.close} onClick={onClose} aria-label="Close">
-            ×
+            <Icon name="close" size={18} />
           </button>
         </header>
         <div className={styles.body}>{children}</div>

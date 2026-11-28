@@ -3,12 +3,38 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  padding-top: var(--space-4);
-  font-size: 14px;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+  font-size: var(--text-small);
 }
 
-.buttons {
+.summary {
+  color: var(--muted);
+}
+
+.summary strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.controls {
   display: flex;
-  gap: var(--space-2);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.pageNumber {
+  min-width: 96px;
+  text-align: center;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--maroon-700);
+}
+
+@media (max-width: 480px) {
+  .pageNumber {
+    display: none;
+  }
 }
