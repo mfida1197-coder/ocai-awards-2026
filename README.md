@@ -34,13 +34,13 @@ data is made up.
 
 ## Tech stack
 
-| Layer    | Tools                                                                     |
-| -------- | ------------------------------------------------------------------------- |
-| Frontend | React 18, React Router 6, Axios, Vite, CSS Modules                        |
-| Backend  | Node.js, Express 4, Joi validation, helmet, cors, express-rate-limit      |
-| Database | MongoDB with Mongoose 8                                                   |
-| Auth     | JWT (`jsonwebtoken`), passwords hashed with bcrypt (`bcryptjs`, cost 10)  |
-| Testing  | Jest, Supertest, mongodb-memory-server                                    |
+| Layer    | Tools                                                                    |
+| -------- | ------------------------------------------------------------------------ |
+| Frontend | React 18, React Router 6, Axios, Vite, CSS Modules                       |
+| Backend  | Node.js, Express 4, Joi validation, helmet, cors, express-rate-limit     |
+| Database | MongoDB with Mongoose 8                                                  |
+| Auth     | JWT (`jsonwebtoken`), passwords hashed with bcrypt (`bcryptjs`, cost 10) |
+| Testing  | Jest, Supertest, mongodb-memory-server                                   |
 
 ## Getting started
 
@@ -130,19 +130,19 @@ Base path `/api`. Every response is `{ "success": true, "data": ... }` or
 `{ "success": false, "message": "..." }`. Status codes: `400` validation, `401` not logged in,
 `403` wrong role, `404` not found, `409` rule conflict.
 
-| Method | Endpoint                            | Access | Purpose                                                    |
-| ------ | ----------------------------------- | ------ | ---------------------------------------------------------- |
-| POST   | `/api/auth/register`                | Public | Register a user                                            |
-| POST   | `/api/auth/login`                   | Public | Log in, returns a JWT                                      |
-| GET    | `/api/awards`                       | Public | List active award categories (search supported)           |
-| POST   | `/api/nominations`                  | User   | Submit a nomination                                        |
-| GET    | `/api/nominations/me`               | User   | Current user's nominations                                 |
-| GET    | `/api/admin/dashboard`              | Admin  | Dashboard statistics                                       |
-| GET    | `/api/admin/nominations`            | Admin  | All nominations (paginated, searchable, filterable)        |
-| PATCH  | `/api/admin/nominations/:id/status` | Admin  | Accept or reject, with optional remarks                    |
-| POST   | `/api/admin/awards`                 | Admin  | Create an award category                                   |
-| PATCH  | `/api/admin/awards/:id`             | Admin  | Update a category, including activate / deactivate        |
-| GET    | `/api/admin/users`                  | Admin  | List users with their nomination counts                    |
+| Method | Endpoint                            | Access | Purpose                                             |
+| ------ | ----------------------------------- | ------ | --------------------------------------------------- |
+| POST   | `/api/auth/register`                | Public | Register a user                                     |
+| POST   | `/api/auth/login`                   | Public | Log in, returns a JWT                               |
+| GET    | `/api/awards`                       | Public | List active award categories (search supported)     |
+| POST   | `/api/nominations`                  | User   | Submit a nomination                                 |
+| GET    | `/api/nominations/me`               | User   | Current user's nominations                          |
+| GET    | `/api/admin/dashboard`              | Admin  | Dashboard statistics                                |
+| GET    | `/api/admin/nominations`            | Admin  | All nominations (paginated, searchable, filterable) |
+| PATCH  | `/api/admin/nominations/:id/status` | Admin  | Accept or reject, with optional remarks             |
+| POST   | `/api/admin/awards`                 | Admin  | Create an award category                            |
+| PATCH  | `/api/admin/awards/:id`             | Admin  | Update a category, including activate / deactivate  |
+| GET    | `/api/admin/users`                  | Admin  | List users with their nomination counts             |
 
 The first ten are exactly the endpoints named in the brief. I added `GET /api/admin/users` for
 the User Management screen.

@@ -17,9 +17,3 @@
   border-color: var(--success);
   color: var(--success);
 }
-
-.info {
-  background: var(--gold-100);
-  border-color: var(--gold-500);
-  color: var(--maroon-900);
-}

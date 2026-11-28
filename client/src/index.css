@@ -219,17 +219,6 @@ a {
   color: #fff;
 }
 
-.button-link {
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--maroon-700);
-  font-weight: 600;
-  cursor: pointer;
-  font: inherit;
-  text-decoration: underline;
-}
-
 .button-block {
   width: 100%;
 }
