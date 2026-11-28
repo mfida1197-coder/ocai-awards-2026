@@ -1,8 +1,16 @@
 .review {
-  padding: var(--space-5);
-  background: var(--maroon-50);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
+  margin-top: var(--space-2);
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold-500);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.title {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-lead);
 }
 
 .actions {

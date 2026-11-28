@@ -8,7 +8,10 @@ import AsyncContent from '../../components/AsyncContent';
 import DataTable from '../../components/DataTable';
 import EmptyState from '../../components/EmptyState';
 import Modal from '../../components/Modal';
+import Icon from '../../components/Icon';
 import SearchInput from '../../components/SearchInput';
+import TableSkeleton from '../../components/TableSkeleton';
+import { awardIconFor } from '../../utils/awardIcon';
 import ActiveToggle from './ActiveToggle';
 import AwardForm from './AwardForm';
 import styles from './AwardsPage.module.css';
@@ -77,16 +80,21 @@ export default function AwardsPage() {
       key: 'title',
       header: 'Award',
       render: (award) => (
-        <>
-          <div className={styles.title}>{award.title}</div>
-          <div className={`muted ${styles.clamp}`}>{award.description}</div>
-        </>
+        <div className={styles.awardCell}>
+          <span className={styles.awardIcon}>
+            <Icon name={awardIconFor(award.title)} size={18} />
+          </span>
+          <div>
+            <span className="cell-primary">{award.title}</span>
+            <span className={`cell-secondary ${styles.text}`}>{award.description}</span>
+          </div>
+        </div>
       ),
     },
     {
       key: 'eligibility',
       header: 'Eligibility',
-      render: (award) => <div className={styles.clamp}>{award.eligibilityCriteria}</div>,
+      render: (award) => <span className={styles.text}>{award.eligibilityCriteria}</span>,
     },
     {
       key: 'active',
@@ -104,7 +112,12 @@ export default function AwardsPage() {
       key: 'actions',
       header: '',
       render: (award) => (
-        <button type="button" className="button button-secondary" onClick={() => openEditor(award)}>
+        <button
+          type="button"
+          className="button button-secondary button-small"
+          onClick={() => openEditor(award)}
+        >
+          <Icon name="edit" size={14} />
           Edit
         </button>
       ),
@@ -115,10 +128,12 @@ export default function AwardsPage() {
     <>
       <div className="page-header">
         <div>
+          <span className="eyebrow">Catalogue</span>
           <h1>Award categories</h1>
           <p>Inactive categories are hidden from the public site and closed to new nominations.</p>
         </div>
         <button type="button" className="button button-primary" onClick={() => openEditor(null)}>
+          <Icon name="plus" size={16} />
           New award
         </button>
       </div>
@@ -159,11 +174,14 @@ export default function AwardsPage() {
 
         <AsyncContent
           isLoading={isLoading}
+          hasData={Boolean(data)}
+          skeleton={<TableSkeleton columns={4} />}
           error={error}
           onRetry={reload}
           isEmpty={data?.items.length === 0}
           empty={
             <EmptyState
+              icon="award"
               title="No award categories found"
               message="Create a category, or change the search and status filter."
             />

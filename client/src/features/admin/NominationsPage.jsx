@@ -12,6 +12,7 @@ import Drawer from '../../components/Drawer';
 import EmptyState from '../../components/EmptyState';
 import SearchInput from '../../components/SearchInput';
 import StatusBadge from '../../components/StatusBadge';
+import TableSkeleton from '../../components/TableSkeleton';
 import NominationDetail from './NominationDetail';
 import ReviewForm from './ReviewForm';
 import { useAwardOptions } from './useAwardOptions';
@@ -29,8 +30,8 @@ const columns = [
     header: 'Nominee',
     render: (nomination) => (
       <>
-        <div>{nomination.nomineeName}</div>
-        <div className="muted">{nomination.nomineeEmail}</div>
+        <span className="cell-primary">{nomination.nomineeName}</span>
+        <span className="cell-secondary">{nomination.nomineeEmail}</span>
       </>
     ),
   },
@@ -40,7 +41,11 @@ const columns = [
     header: 'Submitted by',
     render: (nomination) => nomination.submittedBy?.name,
   },
-  { key: 'submitted', header: 'Date', render: (nomination) => formatDate(nomination.createdAt) },
+  {
+    key: 'submitted',
+    header: 'Date',
+    render: (nomination) => <span className="cell-nowrap">{formatDate(nomination.createdAt)}</span>,
+  },
   {
     key: 'status',
     header: 'Status',
@@ -106,6 +111,7 @@ export default function NominationsPage() {
     <>
       <div className="page-header">
         <div>
+          <span className="eyebrow">Review</span>
           <h1>Nominations</h1>
           <p>Open a nomination to read the full details and accept or reject it.</p>
         </div>
@@ -162,11 +168,14 @@ export default function NominationsPage() {
 
         <AsyncContent
           isLoading={isLoading}
+          hasData={Boolean(data)}
+          skeleton={<TableSkeleton columns={6} />}
           error={error}
           onRetry={reload}
           isEmpty={data?.items.length === 0}
           empty={
             <EmptyState
+              icon={hasFilters ? 'search' : 'inbox'}
               title={hasFilters ? 'No nominations match these filters' : 'No nominations yet'}
               message={
                 hasFilters

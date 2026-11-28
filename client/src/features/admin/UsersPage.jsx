@@ -10,6 +10,8 @@ import DataTable from '../../components/DataTable';
 import Drawer from '../../components/Drawer';
 import EmptyState from '../../components/EmptyState';
 import SearchInput from '../../components/SearchInput';
+import TableSkeleton from '../../components/TableSkeleton';
+import styles from './UsersPage.module.css';
 import DetailList from './DetailList';
 import UserNominationsList from './UserNominationsList';
 
@@ -17,15 +19,40 @@ const USERS_PER_PAGE = 10;
 const MAX_PAGE_SIZE = 100;
 
 const columns = [
-  { key: 'name', header: 'Name', render: (user) => user.name },
-  { key: 'email', header: 'Email', render: (user) => user.email },
+  {
+    key: 'name',
+    header: 'Name',
+    render: (user) => (
+      <span className={styles.person}>
+        <span className={styles.avatar} aria-hidden="true">
+          {user.name.charAt(0)}
+        </span>
+        <span>
+          <span className="cell-primary">{user.name}</span>
+          <span className="cell-secondary">{user.email}</span>
+        </span>
+      </span>
+    ),
+  },
   {
     key: 'role',
     header: 'Role',
-    render: (user) => (user.role === 'admin' ? 'Admin' : 'Member'),
+    render: (user) => (
+      <span className={user.role === 'admin' ? styles.roleAdmin : styles.roleMember}>
+        {user.role === 'admin' ? 'Admin' : 'Member'}
+      </span>
+    ),
   },
-  { key: 'joined', header: 'Joined', render: (user) => formatDate(user.createdAt) },
-  { key: 'nominations', header: 'Nominations', render: (user) => user.nominationCount },
+  {
+    key: 'joined',
+    header: 'Joined',
+    render: (user) => <span className="cell-nowrap">{formatDate(user.createdAt)}</span>,
+  },
+  {
+    key: 'nominations',
+    header: 'Nominations',
+    render: (user) => <span className={styles.count}>{user.nominationCount}</span>,
+  },
 ];
 
 function SelectedUserNominations({ user }) {
@@ -38,6 +65,7 @@ function SelectedUserNominations({ user }) {
   return (
     <AsyncContent
       isLoading={isLoading}
+      hasData={Boolean(data)}
       error={error}
       onRetry={reload}
       isEmpty={data?.items.length === 0}
@@ -68,6 +96,7 @@ export default function UsersPage() {
     <>
       <div className="page-header">
         <div>
+          <span className="eyebrow">Community</span>
           <h1>Users</h1>
           <p>Everyone with an account. Open a user to see the nominations they submitted.</p>
         </div>
@@ -89,11 +118,14 @@ export default function UsersPage() {
 
         <AsyncContent
           isLoading={isLoading}
+          hasData={Boolean(data)}
+          skeleton={<TableSkeleton columns={4} />}
           error={error}
           onRetry={reload}
           isEmpty={data?.items.length === 0}
           empty={
             <EmptyState
+              icon="users"
               title={debouncedSearch ? 'No users match your search' : 'No users yet'}
               message="Accounts appear here as soon as people register."
             />
@@ -121,7 +153,7 @@ export default function UsersPage() {
                 { label: 'Nominations', value: String(selectedUser.nominationCount) },
               ]}
             />
-            <h3>Nominations submitted</h3>
+            <h3 className={styles.drawerHeading}>Nominations submitted</h3>
             <SelectedUserNominations user={selectedUser} />
           </>
         )}

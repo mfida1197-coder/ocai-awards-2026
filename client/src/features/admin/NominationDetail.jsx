@@ -37,16 +37,19 @@ export default function NominationDetail({ nomination }) {
   return (
     <div>
       <div className={styles.summary}>
-        <span className="nomination-id">{nomination.nominationId}</span>
+        <div>
+          <span className={styles.summaryLabel}>Nomination ID</span>
+          <span className={`gold-text ${styles.summaryId}`}>{nomination.nominationId}</span>
+        </div>
         <StatusBadge status={nomination.status} />
       </div>
 
-      <h3>Nominee</h3>
+      <h3 className={styles.heading}>Nominee</h3>
       <DetailList items={nomineeDetails} />
 
       {nomination.guardianName && (
         <div className={styles.guardian}>
-          <h3>Parent or legal guardian</h3>
+          <h3 className={styles.heading}>Parent or legal guardian</h3>
           <DetailList
             items={[
               { label: 'Name', value: nomination.guardianName },
@@ -56,10 +59,10 @@ export default function NominationDetail({ nomination }) {
         </div>
       )}
 
-      <h3>Biography</h3>
+      <h3 className={styles.heading}>Biography</h3>
       <p className={styles.biography}>{nomination.biography}</p>
 
-      <h3>Submission</h3>
+      <h3 className={styles.heading}>Submission</h3>
       <DetailList items={submissionDetails} />
     </div>
   );

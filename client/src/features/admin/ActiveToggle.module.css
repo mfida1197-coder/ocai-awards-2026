@@ -2,13 +2,15 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 0;
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-1);
   border: none;
+  border-radius: var(--radius-pill);
   background: none;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-caption);
   font-weight: 600;
   color: var(--muted);
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -19,11 +21,11 @@
 
 .track {
   position: relative;
-  width: 38px;
+  width: 40px;
   height: 22px;
-  border-radius: 999px;
-  background: var(--border);
-  transition: background-color 0.15s ease;
+  border-radius: var(--radius-pill);
+  background: var(--line-strong);
+  transition: background-color var(--duration) var(--ease-out);
 }
 
 .thumb {
@@ -34,7 +36,8 @@
   height: 16px;
   border-radius: 50%;
   background: #fff;
-  transition: transform 0.15s ease;
+  box-shadow: 0 1px 3px rgba(34, 28, 21, 0.25);
+  transition: transform var(--duration) var(--ease-out);
 }
 
 .on {
@@ -46,5 +49,5 @@
 }
 
 .on .thumb {
-  transform: translateX(16px);
+  transform: translateX(18px);
 }

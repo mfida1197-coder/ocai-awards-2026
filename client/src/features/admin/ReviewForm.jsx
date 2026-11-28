@@ -10,7 +10,7 @@ export default function ReviewForm({ nomination, isSaving, error, onReview }) {
 
   return (
     <section className={styles.review}>
-      <h3>Decision</h3>
+      <h3 className={styles.title}>Your decision</h3>
       {error && <Alert>{error}</Alert>}
       <FormField
         id="adminRemarks"

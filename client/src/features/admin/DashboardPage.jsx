@@ -9,6 +9,7 @@ import DataTable from '../../components/DataTable';
 import EmptyState from '../../components/EmptyState';
 import StatCard from '../../components/StatCard';
 import StatusBadge from '../../components/StatusBadge';
+import DashboardSkeleton from './DashboardSkeleton';
 import styles from './DashboardPage.module.css';
 
 const recentColumns = [
@@ -17,12 +18,16 @@ const recentColumns = [
     header: 'Nomination ID',
     render: (nomination) => <span className="nomination-id">{nomination.nominationId}</span>,
   },
-  { key: 'nominee', header: 'Nominee', render: (nomination) => nomination.nomineeName },
+  {
+    key: 'nominee',
+    header: 'Nominee',
+    render: (nomination) => <span className="cell-primary">{nomination.nomineeName}</span>,
+  },
   { key: 'award', header: 'Award', render: (nomination) => nomination.award?.title },
   {
     key: 'submitted',
     header: 'Submitted',
-    render: (nomination) => formatDate(nomination.createdAt),
+    render: (nomination) => <span className="cell-nowrap">{formatDate(nomination.createdAt)}</span>,
   },
   {
     key: 'status',
@@ -40,26 +45,53 @@ export default function DashboardPage() {
     <>
       <div className="page-header">
         <div>
+          <span className="eyebrow">Awards team</span>
           <h1>Dashboard</h1>
           <p>How OCAI Awards 2026 nominations are going.</p>
         </div>
       </div>
 
-      <AsyncContent isLoading={isLoading} error={error} onRetry={reload}>
+      <AsyncContent
+        isLoading={isLoading}
+        hasData={Boolean(stats)}
+        skeleton={<DashboardSkeleton />}
+        error={error}
+        onRetry={reload}
+      >
         {stats && (
           <>
             <div className={styles.stats}>
-              <StatCard label="Registered users" value={stats.totalUsers} />
-              <StatCard label="Total nominations" value={stats.totalNominations} />
-              <StatCard label="Pending" value={stats.pendingNominations} tone="pending" />
-              <StatCard label="Accepted" value={stats.acceptedNominations} tone="accepted" />
-              <StatCard label="Rejected" value={stats.rejectedNominations} tone="rejected" />
+              <StatCard label="Registered users" value={stats.totalUsers} icon="users" />
+              <StatCard label="Total nominations" value={stats.totalNominations} icon="inbox" />
+              <StatCard
+                label="Pending"
+                value={stats.pendingNominations}
+                tone="pending"
+                icon="clock"
+              />
+              <StatCard
+                label="Accepted"
+                value={stats.acceptedNominations}
+                tone="accepted"
+                icon="check"
+              />
+              <StatCard
+                label="Rejected"
+                value={stats.rejectedNominations}
+                tone="rejected"
+                icon="close"
+              />
             </div>
 
             <section className="card">
-              <div className="page-header">
-                <h2>Recent nominations</h2>
-                <Link to="/admin/nominations">Review all nominations</Link>
+              <div className={styles.sectionHeader}>
+                <div>
+                  <h2>Recent nominations</h2>
+                  <p className="muted">The five most recent submissions across every category.</p>
+                </div>
+                <Link to="/admin/nominations" className="button button-secondary button-small">
+                  Review all nominations
+                </Link>
               </div>
               {stats.recentNominations.length === 0 ? (
                 <EmptyState

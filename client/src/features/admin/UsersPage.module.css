@@ -1,0 +1,51 @@
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 220px;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gold-50);
+  box-shadow: inset 0 0 0 1px var(--gold-200);
+  color: var(--maroon-700);
+  font-family: var(--font-display);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.roleAdmin,
+.roleMember {
+  display: inline-block;
+  padding: 2px var(--space-2);
+  border-radius: 6px;
+  font-size: var(--text-label);
+  font-weight: 600;
+}
+
+.roleAdmin {
+  background: var(--maroon-900);
+  color: var(--gold-300);
+}
+
+.roleMember {
+  background: var(--paper-deep);
+  color: var(--muted);
+}
+
+.count {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 700;
+  color: var(--maroon-900);
+}
+
+.drawerHeading {
+  margin-top: var(--space-8);
+}

@@ -8,11 +8,12 @@
 }
 
 .item {
-  padding: var(--space-4);
+  padding: var(--space-4) var(--space-6);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  font-size: var(--text-small);
 }
 
 .heading {
@@ -25,10 +26,16 @@
 
 .nominee {
   font-weight: 600;
+  color: var(--ink);
 }
 
 .remarks {
-  margin: var(--space-2) 0 0;
+  margin: var(--space-3) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: 2px solid var(--gold-400);
+  background: var(--gold-50);
+  border-radius: 0 6px 6px 0;
+  font-family: var(--font-display);
   font-style: italic;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
